@@ -121,6 +121,14 @@ button:hover{filter:brightness(1.12)}button:disabled{opacity:.5;cursor:default}
 .lines input{margin-top:6px}
 .recap{border-top:1px solid var(--line);padding-top:clamp(32px,4vw,56px)}.recap p{font-size:19px;margin-bottom:18px}
 /* story */
+body.longnames .paper p,body.longnames .paper .line{font-size:18px}body.longnames .folk b{font-size:14px}
+.folk[data-n="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}.folk[data-n="6"]{grid-template-columns:repeat(6,minmax(0,1fr))}
+.copies[data-n="5"],.copies[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.folk[data-n="5"],.folk[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}.folk[data-n="5"] svg,.folk[data-n="6"] svg{width:56px}}
+@media(max-width:760px){.copies[data-n="5"] svg,.copies[data-n="6"] svg{width:48px}.copies[data-n="5"] .paper b,.copies[data-n="6"] .paper b{font-size:20px}}
+#make{display:none;min-height:100vh}body.make #make{display:block}body.make #story,body.make .g{display:none}
+#make form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin:26px 0;max-width:760px}#make .wide{grid-column:1/-1}
+@media(max-width:600px){#make form{grid-template-columns:minmax(0,1fr)}}
 body:not(.guide) .g,body.guide #story{display:none}
 #story{min-height:100vh;min-height:100svh;padding-top:18px;padding-bottom:28px}
 .top{display:flex;align-items:center;gap:16px;font-size:15px;color:var(--soft)}.top span{flex:none}
@@ -202,6 +210,20 @@ body:not(.guide) .g,body.guide #story{display:none}
 <div id="scene"></div>
 <div id="stDo"><p id="stSay" class="say" role="status" hidden></p><div id="stAct" class="row"></div><button id="stNext" hidden></button></div></div>
 </div></section>
+<section id="make" class="band"><div class="in">
+<h1>Make a link for your friends</h1>
+<p class="lead">Type the names and send the link. Everyone who opens it sees the story with these names in it.</p>
+<form id="mkForm" autocomplete="off">
+<label for="mk0">Who the reader plays<input type="text" id="mk0" maxlength="14"></label>
+<label for="mk1">Friend<input type="text" id="mk1" maxlength="14"></label>
+<label for="mk2">Friend<input type="text" id="mk2" maxlength="14"></label>
+<label for="mk3">Another friend (optional)<input type="text" id="mk3" maxlength="14"></label>
+<label for="mk4">Another friend (optional)<input type="text" id="mk4" maxlength="14"></label>
+<label for="mk5">The one who cheats<input type="text" id="mk5" maxlength="14"></label>
+<label for="mkLink" class="wide">Link to send<input type="text" id="mkLink" readonly></label>
+<div class="row wide"><button type="submit" id="mkCopy">Copy link</button><a id="mkOpen" target="_blank" rel="noopener">Open it</a></div>
+</form><p class="say" id="mkSayL" role="status" style="max-width:760px"></p>
+</div></section>
 <header id="guide" class="band hero g"><div class="in heroGrid"><div>
 <h1>Going deeper</h1>
 <p class="lead">You know the story. These sixteen short chapters show the real thing behind each part, from basic to advanced, with something to try in every one.</p>
@@ -228,14 +250,14 @@ body:not(.guide) .g,body.guide #story{display:none}
 <h3>SHA-256 gives any data a fingerprint</h3>
 <p>Think of a machine. You put in some text, and it gives back a code of 64 letters and digits. The machine is a public recipe called SHA-256, and anyone can run it.</p>
 <p>It behaves like a fingerprint in three ways. The same text always gives the same code. The smallest change gives a completely different code. And you cannot turn a code back into the text. All you can do is guess.</p>
-<p class="word"><b>Hash</b> is the usual word for one of these fingerprints.</p><ul class="tasks"><li id="t-h1">Change one letter and see how many squares turn pink.</li><li id="t-h2">Type “Saurabh pays Harini 2 BTC” to get the original fingerprint back.</li><li id="t-h3">Find the secret number by guessing.</li></ul>
+<p class="word"><b>Hash</b> is the usual word for one of these fingerprints.</p><ul class="tasks"><li id="t-h1">Change one letter and see how many squares turn pink.</li><li id="t-h2">Type “Alex pays Maya 2 BTC” to get the original fingerprint back.</li><li id="t-h3">Find the secret number by guessing.</li></ul>
 <details><summary>Go deeper</summary><p>The 64 characters are a way of writing 256 bits, each a 0 or a 1, and each square is one of them. There are so many possible fingerprints that nobody has ever found two inputs that share one. Doing so by brute force would take about 2<sup>128</sup> tries.</p></details>
 </div><div><div class="demo">
-<label for="hashIn">Text going in<input type="text" id="hashIn" value="Saurabh pays Harini 3 BTC" maxlength="200" autocomplete="off"></label>
+<label for="hashIn">Text going in<input type="text" id="hashIn" value="Alex pays Maya 3 BTC" maxlength="200" autocomplete="off"></label>
 <div><span class="lab">Fingerprint coming out</span><output class="hash" id="hashOut" for="hashIn"></output></div>
 <div id="bits" aria-hidden="true"></div>
 <p class="say" id="hashSay" role="status"></p>
-<p class="note">Pink squares differ from the fingerprint of “Saurabh pays Harini 2 BTC”. BTC is short for bitcoin.</p>
+<p class="note">Pink squares differ from the fingerprint of “Alex pays Maya 2 BTC”. BTC is short for bitcoin.</p>
 </div><div class="demo" style="margin-top:20px">
 <div><span class="lab">Fingerprint of a secret number from 1 to 50</span><output class="hash" id="gGoal"></output></div>
 <div class="row"><button id="gOne">Guess the next number</button><button id="gAll" class="alt">Keep guessing for me</button></div>
@@ -251,7 +273,7 @@ body:not(.guide) .g,body.guide #story{display:none}
 <p class="word"><b>Block</b> is Bitcoin’s name for one page of payments.</p><ul class="tasks"><li id="t-b1">Change an amount and break the seal.</li><li id="t-b2">Be the cheat: seal the edited page again.</li></ul>
 </div><div class="demo">
 <span class="lab">One page of payments</span>
-<div class="lines"><input type="text" id="pay0" aria-label="First payment" value="Saurabh pays Harini 2 BTC" maxlength="60" autocomplete="off"><input type="text" id="pay1" aria-label="Second payment" value="Harini pays Mahesh 1 BTC" maxlength="60" autocomplete="off"><input type="text" id="pay2" aria-label="Third payment" value="Sushant pays Saurabh 4 BTC" maxlength="60" autocomplete="off"></div>
+<div class="lines"><input type="text" id="pay0" aria-label="First payment" value="Alex pays Maya 2 BTC" maxlength="60" autocomplete="off"><input type="text" id="pay1" aria-label="Second payment" value="Maya pays Leo 1 BTC" maxlength="60" autocomplete="off"><input type="text" id="pay2" aria-label="Third payment" value="Sam pays Alex 4 BTC" maxlength="60" autocomplete="off"></div>
 <div><span class="lab">Seal written down earlier</span><output class="hash" id="seal"></output></div>
 <div><span class="lab">Fingerprint of the page right now</span><output class="hash" id="sealNow"></output></div>
 <p class="say" id="sealSay" role="status"></p>
@@ -268,15 +290,15 @@ body:not(.guide) .g,body.guide #story{display:none}
 
 <article class="ch" id="sign"><div>
 <h3>A signature proves who approved a payment</h3>
-<p>Fingerprints show that a page was changed. They do not show who wrote it. What stops a thief adding “Saurabh pays Thief 100 BTC”?</p>
-<p>Saurabh has a secret number called a private key. It works like a pen nobody else owns. From it comes a public key, which can be shown to anyone, and which lets them check the signature but not copy it.</p>
+<p>Fingerprints show that a page was changed. They do not show who wrote it. What stops a thief adding “Alex pays Thief 100 BTC”?</p>
+<p>Alex has a secret number called a private key. It works like a pen nobody else owns. From it comes a public key, which can be shown to anyone, and which lets them check the signature but not copy it.</p>
 <p>Each signature fits one exact message. Change the message and it stops working.</p>
-<p class="word"><b>Private key</b> is the secret number that lets you spend. Whoever has it controls the money.</p><ul class="tasks"><li id="t-s1">Raise the amount after Saurabh has signed.</li><li id="t-s2">Sign as a thief and see if it passes.</li></ul>
+<p class="word"><b>Private key</b> is the secret number that lets you spend. Whoever has it controls the money.</p><ul class="tasks"><li id="t-s1">Raise the amount after Alex has signed.</li><li id="t-s2">Sign as a thief and see if it passes.</li></ul>
 <details><summary>Go deeper</summary><p>This demo runs real ECDSA on Bitcoin’s curve, secp256k1. The public key is the private key multiplied by a fixed point on that curve. Going forward takes milliseconds, and going back is not feasible with today’s computers. A large enough quantum computer could do it, which is why developers are discussing new signature types.</p><p>Since the Taproot upgrade in 2021, Bitcoin also accepts Schnorr signatures, which are smaller and can be combined.</p></details>
 </div><div class="demo">
-<label for="msg">Payment<input type="text" id="msg" value="Saurabh pays Harini 2 BTC" maxlength="120" autocomplete="off"></label>
-<div class="row"><button id="signA">Sign with Saurabh’s key</button><button id="signT" class="alt">Sign with a thief’s key</button></div>
-<div><span class="lab">Saurabh’s public key</span><output class="hash" id="pub"></output></div>
+<label for="msg">Payment<input type="text" id="msg" value="Alex pays Maya 2 BTC" maxlength="120" autocomplete="off"></label>
+<div class="row"><button id="signA">Sign with Alex’s key</button><button id="signT" class="alt">Sign with a thief’s key</button></div>
+<div><span class="lab">Alex’s public key</span><output class="hash" id="pub"></output></div>
 <div><span class="lab">Signature attached to the payment</span><output class="hash" id="sig"></output></div>
 <p class="say" id="sigSay" role="status"></p>
 <p class="note">These keys are made for this page. Never use them for real money.</p>
@@ -285,14 +307,14 @@ body:not(.guide) .g,body.guide #story{display:none}
 <article class="ch" id="problem"><div>
 <h3>Everyone keeps a copy, so they must agree on what came first</h3>
 <p>Instead of one bank, thousands of computers around the world each keep the whole notebook. If one is lost or lies, the others still have it.</p>
-<p>That creates a new problem. Saurabh has 1 BTC and sends it to Harini and to Mahesh at the same moment. Both payments carry Saurabh’s real signature. Some computers hear about Harini first, and others hear about Mahesh.</p>
+<p>That creates a new problem. Alex has 1 BTC and sends it to Maya and to Leo at the same moment. Both payments carry Alex’s real signature. Some computers hear about Maya first, and others hear about Leo.</p>
 <p>The answer is to let one computer at a time add the next page. Whatever is on that page counts. How that computer gets chosen is called mining, and it comes up in the next part.</p>
 <p class="word"><b>Node</b> is a computer that keeps a full copy of the blockchain and checks it.</p><ul class="tasks"><li id="t-d1">Spend the same coin twice.</li><li id="t-d2">Add a block to settle it.</li></ul>
 <details><summary>Go deeper</summary><p>This is the double-spend problem. Messages cross the internet at different speeds, so no node can prove which payment was first. Bitcoin does not try to. Once one payment is in the chain, the other is invalid because its coin is already spent.</p></details>
 </div><div class="demo">
 <div class="three" id="nodes"></div>
 <div class="row"><button id="dsGo">Spend the coin twice</button><button id="dsBlock" class="alt" disabled>Add a block</button></div>
-<p class="say" id="dsSay" role="status">All three nodes agree: Saurabh has 1 BTC.</p>
+<p class="say" id="dsSay" role="status">All three nodes agree: Alex has 1 BTC.</p>
 </div></article>
 
 <div class="recap"><h3>You now have the whole idea</h3><p>Payments are signed so they cannot be faked, grouped into blocks, and chained by fingerprints so old ones cannot be quietly changed. Everyone keeps a copy. The rest explains how strangers agree on the next block, and why cheating is so expensive.</p><p><a class="go" href="#coins">Continue to intermediate</a></p></div>
@@ -300,7 +322,7 @@ body:not(.guide) .g,body.guide #story{display:none}
 
 <section class="band mid" id="intermediate"><div class="in">
 <h2>Intermediate: how a payment gets into the chain</h2>
-<p class="lead">Follow Saurabh’s payment from the wallet into a block, and see what makes that block so hard to undo.</p>
+<p class="lead">Follow Alex’s payment from the wallet into a block, and see what makes that block so hard to undo.</p>
 
 <article class="ch" id="coins"><div>
 <h3>Your balance is a handful of separate coins</h3>
@@ -309,8 +331,8 @@ body:not(.guide) .g,body.guide #story{display:none}
 <p class="try">Try it: pick coins to cover the payment. Notice what extra coins do to the fee.</p>
 <details><summary>Go deeper</summary><p>These coins are called unspent transaction outputs, or UTXOs. Every transaction destroys old outputs and creates new ones. Nodes keep the full set of unspent outputs so they can check quickly that a coin exists and has not been spent.</p><p>Fees depend on size in bytes, not on the amount sent. The demo assumes common SegWit outputs: about 68 virtual bytes per input, 31 per output and 10.5 of overhead.</p></details>
 </div><div class="demo">
-<span class="lab">Saurabh’s coins (BTC)</span><div class="row coins" id="utxo"></div>
-<label for="amt">Amount to pay Harini: <b id="amtV"></b><input type="range" id="amt" min="0.05" max="0.95" step="0.05" value="0.6"></label>
+<span class="lab">Alex’s coins (BTC)</span><div class="row coins" id="utxo"></div>
+<label for="amt">Amount to pay Maya: <b id="amtV"></b><input type="range" id="amt" min="0.05" max="0.95" step="0.05" value="0.6"></label>
 <label for="rate">Fee rate: <b id="rateV"></b><input type="range" id="rate" min="1" max="100" value="5"></label>
 <div><span class="lab">Coins going in</span><div class="flow" id="fin"></div></div>
 <div><span class="lab">Coins coming out</span><div class="flow" id="fout"></div></div>
@@ -444,7 +466,7 @@ body:not(.guide) .g,body.guide #story{display:none}
 <div class="demo" style="margin-top:20px">
 <span class="lab">A Lightning channel holding 1,000,000 satoshis</span>
 <div class="chan"><div id="cA"></div><div id="cB"></div></div>
-<div class="row"><button id="payB">Saurabh pays Harini 50,000</button><button id="payA" class="alt">Harini pays Saurabh 50,000</button></div>
+<div class="row"><button id="payB">Alex pays Maya 50,000</button><button id="payA" class="alt">Maya pays Alex 50,000</button></div>
 <div class="stats"><div><span>Payments made</span><b class="big" id="cN">0</b></div><div><span>Transactions on the blockchain</span><b class="big">2</b></div></div>
 <p class="note" id="cSay" role="status">One to open the channel, one to close it.</p>
 </div></div></article>
@@ -482,6 +504,35 @@ body:not(.guide) .g,body.guide #story{display:none}
 <p><a href="https://bitcoin.org/bitcoin.pdf">Bitcoin paper (Nakamoto, 2008)</a> · <a href="https://arxiv.org/abs/1402.2009">Analysis of hashrate-based double-spending (Rosenfeld)</a> · <a href="https://hashrateindex.com/blog/hashrate-index-roundup-december-14-2026/">Hashrate Index, 14 December 2026</a> · <a href="https://cryptobriefing.com/bitcoin-halving-70000-blocks-remaining">Halving estimate, 13 December 2026</a> · <a href="https://blog.lopp.net/bip-110-post-mortem/">BIP-110 retrospective (Jameson Lopp, a critic of it)</a></p>
 </div></footer>
 </main>
+<script>
+/* Names come from the link: page.html#Reader-Friend-Friend-Cheat (up to 4 friends), optionally followed by /chapter.
+   Only letters, digits, spaces, dots and apostrophes are kept, so a link can never add markup. */
+const DEFAULTS = ['Alex', 'Maya', 'Leo', 'Sam'];
+const readLink = () => {
+  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch {}
+  const [first, view = ''] = h.split('/'), parts = first.split(first.includes(',') ? ',' : '-');
+  return parts.length > 1 && !document.getElementById(first) ? { raw: first, parts, view } : { raw: '', parts: [], view: first };
+};
+const LINK = readLink(), PEOPLE = [];
+const clean = t => { t = (t || '').normalize('NFC').replace(/-/g, ' ').replace(/[^\p{L}\p{M}\p{N} .'’]/gu, '').replace(/ +/g, ' ').trim().slice(0, 14).trim(); return t && t[0].toUpperCase() + t.slice(1); };
+{ // first name is the reader, last is the cheat, everyone between is a friend; 4 to 6 people
+  let got = LINK.parts.map(clean).filter(Boolean);
+  if (got.length < 2) got = [...DEFAULTS];
+  if (got.length > 6) got = [...got.slice(0, 5), got.at(-1)];
+  while (got.length < 4) got.splice(-1, 0, DEFAULTS.find((d, i) => i && i < 3 && !got.includes(d)));
+  got.forEach((n, i) => { while (PEOPLE.some(p => p.toLowerCase() === n.toLowerCase())) n += ' ' + (i + 1); PEOPLE.push(n); }); // two friends with one name
+}
+const CHEAT = PEOPLE.at(-1), EXTRA = PEOPLE.slice(3, -1), COUNT = ['four', 'five', 'six'][PEOPLE.length - 4];
+const NM = s => s.replace(/\b(Alex|Maya|Leo|Sam)\b/g, m => m === 'Sam' ? CHEAT : PEOPLE[DEFAULTS.indexOf(m)]);
+const SAVE = LINK.raw ? '-' + PEOPLE.join('-') : ''; // each group keeps its own progress
+{
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nodes = [];
+  while (w.nextNode()) if (!/^(SCRIPT|STYLE)$/.test(w.currentNode.parentNode.nodeName)) nodes.push(w.currentNode);
+  nodes.forEach(n => { const t = NM(n.data); if (t !== n.data) n.data = t; });
+  document.querySelectorAll('[value],[aria-label]').forEach(e => ['value', 'aria-label'].forEach(a => { if (e.hasAttribute(a)) e.setAttribute(a, NM(e.getAttribute(a))); }));
+  document.body.classList.toggle('longnames', PEOPLE.some((a, i) => PEOPLE.some((b, j) => i !== j && a.length + b.length > 16)));
+}
+</script>
 <script>
 // SHA-256 and ECDSA on secp256k1, written plainly for teaching. Not constant-time: never use for real keys.
 const enc = new TextEncoder();
@@ -569,8 +620,8 @@ const on = (ids, ev, f) => ids.split(' ').forEach(i => $(i).addEventListener(ev,
 
 /* Tasks tick themselves off, and stay ticked in this browser */
 const did = {};
-try { Object.assign(did, JSON.parse(localStorage.getItem('btc-tasks')) || {}); } catch {}
-const tick = (id, label = true) => { const li = $('t-' + id); li.classList.add('did'); li.setAttribute('aria-label', li.textContent + ' Done'); if (label) { did[id] = 1; try { localStorage.setItem('btc-tasks', JSON.stringify(did)); } catch {} } };
+try { Object.assign(did, JSON.parse(localStorage.getItem('btc-tasks' + SAVE)) || {}); } catch {}
+const tick = (id, label = true) => { const li = $('t-' + id); li.classList.add('did'); li.setAttribute('aria-label', li.textContent + ' Done'); if (label) { did[id] = 1; try { localStorage.setItem('btc-tasks' + SAVE, JSON.stringify(did)); } catch {} } };
 Object.keys(did).forEach(id => { if ($('t-' + id)) tick(id, false); });
 
 /* Name pattern */
@@ -618,7 +669,7 @@ Object.keys(did).forEach(id => { if ($('t-' + id)) tick(id, false); });
 
 /* Linked pages, no mining yet */
 {
-  const text = ['Saurabh pays Harini 2 BTC', 'Harini pays Mahesh 1 BTC', 'Mahesh pays Sushant 1 BTC'], none = '0'.repeat(64); let copy = [], fixes = 0;
+  const text = [NM('Alex pays Maya 2 BTC'), NM('Maya pays Leo 1 BTC'), NM('Leo pays Sam 1 BTC')], none = '0'.repeat(64); let copy = [], fixes = 0;
   $('pages').innerHTML = text.map((t, i) => `<div class="blk" id="pg${i}"><h3>Page ${i + 1} <small id="ps${i}"></small></h3>
     <label for="pt${i}">Payment<input type="text" id="pt${i}" value="${t}" maxlength="80" autocomplete="off"></label>
     <dl><div><dt>${i ? `Copied from page ${i}` : 'First page'}</dt><dd id="pc${i}"></dd></div><div><dt>Its own fingerprint</dt><dd id="pf${i}"></dd></div></dl>
@@ -645,7 +696,7 @@ Object.keys(did).forEach(id => { if ($('t-' + id)) tick(id, false); });
 
 /* Full chain with mining */
 {
-  const start = ['Saurabh pays Harini 2 BTC', 'Harini pays Mahesh 1 BTC', 'Mahesh pays Sushant 0.5 BTC', 'Sushant pays Saurabh 0.2 BTC'];
+  const start = [NM('Alex pays Maya 2 BTC'), NM('Maya pays Leo 1 BTC'), NM('Leo pays Sam 0.5 BTC'), NM('Sam pays Alex 0.2 BTC')];
   $('chain').innerHTML = start.map((t, i) => `<div class="blk" id="b${i}"><h3>Block ${i + 1} <small id="bs${i}"></small></h3>
     <label for="bi${i}">Payment<input type="text" id="bi${i}" value="${t}" maxlength="80"></label>
     <dl><div><dt>Previous</dt><dd id="bp${i}"></dd></div><div><dt>Nonce</dt><dd id="bn${i}"></dd></div><div><dt>This hash</dt><dd id="bh${i}"></dd></div></dl>
@@ -676,16 +727,16 @@ Object.keys(did).forEach(id => { if ($('t-' + id)) tick(id, false); });
 /* Double spend */
 {
   const names = ['Node in Lagos', 'Node in Oslo', 'Node in Lima'];
-  const draw = who => { $('nodes').innerHTML = names.map((n, i) => `<div class="node ${who ? (who[i] === 'Harini' ? 'cool' : 'hot') : ''}"><b>${n}</b>${who ? who[i] + ' was paid' : 'Saurabh has 1 BTC'}</div>`).join(''); };
+  const draw = who => { $('nodes').innerHTML = names.map((n, i) => `<div class="node ${who ? (who[i] === NM('Maya') ? 'cool' : 'hot') : ''}"><b>${n}</b>${who ? who[i] + ' was paid' : NM('Alex has 1 BTC')}</div>`).join(''); };
   draw();
   $('dsGo').onclick = () => {
-    const a = Math.random() < .5 ? 'Harini' : 'Mahesh', b = a === 'Harini' ? 'Mahesh' : 'Harini', who = [a, a, a];
+    const a = Math.random() < .5 ? NM('Maya') : NM('Leo'), b = a === NM('Maya') ? NM('Leo') : NM('Maya'), who = [a, a, a];
     who[Math.floor(Math.random() * 3)] = b;
     draw(who); $('dsBlock').disabled = false; tick('d1');
     say('dsSay', 'The nodes heard the payments in different orders, so they disagree about who was paid.', 'bad');
   };
   $('dsBlock').onclick = () => {
-    const w = Math.random() < .5 ? 'Harini' : 'Mahesh';
+    const w = Math.random() < .5 ? NM('Maya') : NM('Leo');
     draw([w, w, w]); $('dsBlock').disabled = true; tick('d2');
     say('dsSay', `A miner put ${w}’s payment in a block. Every node now accepts that one and drops the other.`, 'ok');
   };
@@ -694,14 +745,14 @@ Object.keys(did).forEach(id => { if ($('t-' + id)) tick(id, false); });
 /* Hash */
 {
   const bits = b => Array.from(b, x => x.toString(2).padStart(8, '0')).join('');
-  const base = bits(sha256('Saurabh pays Harini 2 BTC'));
+  const base = bits(sha256(NM('Alex pays Maya 2 BTC')));
   const draw = () => {
     const h = sha256($('hashIn').value), b = bits(h); let d = 0;
     $('hashOut').textContent = hex(h);
     $('bits').innerHTML = Array.from(b, (x, i) => x === base[i] ? '<i></i>' : (d++, '<i class="x"></i>')).join('');
     say('hashSay', d ? `${d} of 256 squares changed. That is ${Math.round(d / 2.56)}%, with no pattern to it.` : 'Same text, same fingerprint. It will be the same on any computer, every time.');
   };
-  $('hashIn').oninput = () => { draw(); tick($('hashIn').value === 'Saurabh pays Harini 2 BTC' ? 'h2' : 'h1'); }; draw();
+  $('hashIn').oninput = () => { draw(); tick($('hashIn').value === NM('Alex pays Maya 2 BTC') ? 'h2' : 'h1'); }; draw();
 }
 
 /* Signatures */
@@ -710,8 +761,8 @@ Object.keys(did).forEach(id => { if ($('t-' + id)) tick(id, false); });
   $('pub').textContent = pubHex(asha.pub);
   const check = () => {
     if (!sig) return;
-    if (verify(asha.pub, $('msg').value, sig)) say('sigSay', 'Valid. Saurabh approved exactly this payment.', 'ok');
-    else { tick(by === 'thief' ? 's2' : 's1'); say('sigSay', by === 'thief' ? 'Rejected. This signature was not made with Saurabh’s key.' : `Rejected. Saurabh signed “${signed}”, not this.`, 'bad'); }
+    if (verify(asha.pub, $('msg').value, sig)) say('sigSay', NM('Valid. Alex approved exactly this payment.'), 'ok');
+    else { tick(by === 'thief' ? 's2' : 's1'); say('sigSay', by === 'thief' ? NM('Rejected. This signature was not made with Alex’s key.') : `Rejected. ${NM('Alex')} signed “${signed}”, not this.`, 'bad'); }
   };
   const go = (k, who) => { signed = $('msg').value; by = who; sig = sign(k.d, signed); $('sig').textContent = h64(sig.r) + h64(sig.s); check(); };
   $('signA').onclick = () => go(asha, 'asha'); $('signT').onclick = () => go(thief, 'thief'); $('msg').oninput = check;
@@ -736,8 +787,8 @@ Object.keys(did).forEach(id => { if ($('t-' + id)) tick(id, false); });
       $('fout').innerHTML = '';
       return say('coinSay', inn.length ? `Not enough. You need ${btc(pay + size(1) * rate - tot)} BTC more. Add another coin.` : 'Choose at least one coin.', 'bad');
     }
-    $('fout').innerHTML = seg(pay, tot, 'Harini ' + (pay / 1e8).toFixed(2)) + (change ? seg(change, tot, 'Change', 'chg') : '') + seg(fee, tot, 'Fee', 'fee');
-    say('coinSay', `Harini gets ${btc(pay)} BTC, ${change ? btc(change) + ' comes back to Saurabh' : 'nothing comes back'}, and the miner earns ${num(fee)} satoshis for ${size(change ? 2 : 1)} bytes.`, 'ok');
+    $('fout').innerHTML = seg(pay, tot, NM('Maya ') + (pay / 1e8).toFixed(2)) + (change ? seg(change, tot, 'Change', 'chg') : '') + seg(fee, tot, 'Fee', 'fee');
+    say('coinSay', `${NM('Maya')} gets ${btc(pay)} BTC, ${change ? btc(change) + NM(' comes back to Alex') : 'nothing comes back'}, and the miner earns ${num(fee)} satoshis for ${size(change ? 2 : 1)} bytes.`, 'ok');
   };
   coins.forEach((_, i) => { $('u' + i).onclick = () => { use[i] = !use[i]; draw(); }; });
   on('amt rate', 'input', draw); draw();
@@ -770,7 +821,7 @@ Object.keys(did).forEach(id => { if ($('t-' + id)) tick(id, false); });
 
 /* Merkle tree */
 {
-  const orig = ['Saurabh pays Harini 2', 'Harini pays Mahesh 1', 'Mahesh pays Sushant 3', 'Sushant pays Saurabh 1', 'Eli pays Fay 4', 'Fay pays Gus 2', 'Gus pays Hana 5', 'Hana pays Eli 1'];
+  const orig = [NM('Alex pays Maya 2'), NM('Maya pays Leo 1'), NM('Leo pays Sam 3'), NM('Sam pays Alex 1'), 'Eli pays Fay 4', 'Fay pays Gus 2', 'Gus pays Hana 5', 'Hana pays Eli 1'];
   const dbl = b => sha256(sha256(b)); let tx = [...orig], sel = 2;
   const build = t => { const rows = [t.map(x => dbl(enc.encode(x)))]; while (rows[0].length > 1) { const r = rows[0], up = []; for (let i = 0; i < r.length; i += 2) up.push(dbl(new Uint8Array([...r[i], ...r[i + 1]]))); rows.unshift(up); } return rows; };
   const r0 = hex(build(orig)[0][0]);
@@ -897,8 +948,8 @@ Object.keys(did).forEach(id => { if ($('t-' + id)) tick(id, false); });
 /* Script locks */
 {
   const T = {
-    one: { keys: ['Saurabh'], code: 'OP_DUP OP_HASH160 <hash of Saurabh’s key> OP_EQUALVERIFY OP_CHECKSIG', ok: k => k[0], why: 'Saurabh’s signature is missing.' },
-    multi: { keys: ['Saurabh', 'Harini', 'Mahesh'], code: 'OP_2 <Saurabh> <Harini> <Mahesh> OP_3 OP_CHECKMULTISIG', ok: k => k.filter(Boolean).length >= 2, why: 'Two different signatures are needed.' },
+    one: { keys: [NM('Alex')], code: NM('OP_DUP OP_HASH160 <hash of Alex’s key> OP_EQUALVERIFY OP_CHECKSIG'), ok: k => k[0], why: NM('Alex’s signature is missing.') },
+    multi: { keys: [NM('Alex'), NM('Maya'), NM('Leo')], code: NM('OP_2 <Alex> <Maya> <Leo> OP_3 OP_CHECKMULTISIG'), ok: k => k.filter(Boolean).length >= 2, why: 'Two different signatures are needed.' },
     heir: { keys: ['Owner', 'Heir'], code: 'OP_IF <Owner> OP_CHECKSIG OP_ELSE <1000000> OP_CHECKLOCKTIMEVERIFY OP_DROP <Heir> OP_CHECKSIG OP_ENDIF', ok: (k, h) => k[0] || (k[1] && h >= 1e6), why: 'The owner has not signed, and the heir must sign and wait until block 1,000,000.' }
   };
   const draw = () => {
@@ -920,17 +971,17 @@ Object.keys(did).forEach(id => { if ($('t-' + id)) tick(id, false); });
   let a = 700000, n = 0;
   const draw = () => {
     $('cA').style.width = a / 1e4 + '%'; $('cB').style.width = 100 - a / 1e4 + '%';
-    $('cA').innerHTML = a >= 250000 ? 'Saurabh<br>' + num(a) : ''; $('cB').innerHTML = a <= 750000 ? 'Harini<br>' + num(1e6 - a) : '';
+    $('cA').innerHTML = a >= 250000 ? NM('Alex<br>') + num(a) : ''; $('cB').innerHTML = a <= 750000 ? NM('Maya<br>') + num(1e6 - a) : '';
     $('cA').style.padding = a ? '' : '0'; $('cB').style.padding = a < 1e6 ? '' : '0';
     $('cN').textContent = n; $('payB').disabled = a <= 0; $('payA').disabled = a >= 1e6;
-    $('cSay').textContent = a <= 0 ? 'Saurabh’s side is empty. Harini has to pay Saurabh before Saurabh can send again.' : a >= 1e6 ? 'Harini’s side is empty. Saurabh has to pay Harini before Harini can send again.' : 'One to open the channel, one to close it.';
+    $('cSay').textContent = a <= 0 ? NM('Alex’s side is empty. Maya has to pay Alex before Alex can send again.') : a >= 1e6 ? NM('Maya’s side is empty. Alex has to pay Maya before Maya can send again.') : 'One to open the channel, one to close it.';
   };
   $('payB').onclick = () => { a -= 50000; n++; draw(); }; $('payA').onclick = () => { a += 50000; n++; draw(); }; draw();
 }
 
 /* Node rules */
 {
-  const R = [['Pay myself 50 BTC instead of 3.125', 'Reward within the limit'], ['Spend Harini’s coin without Harini’s signature', 'Every signature valid'], ['Spend one of my coins twice', 'No coin spent twice'], ['Pack in twice the allowed data', 'Within 4 million weight units'], ['Skip the mining work', 'Hash below the target']];
+  const R = [['Pay myself 50 BTC instead of 3.125', 'Reward within the limit'], [NM('Spend Maya’s coin without Maya’s signature'), 'Every signature valid'], ['Spend one of my coins twice', 'No coin spent twice'], ['Pack in twice the allowed data', 'Within 4 million weight units'], ['Skip the mining work', 'Hash below the target']];
   $('cheats').innerHTML = R.map((r, i) => `<label class="chk" for="r${i}"><input type="checkbox" id="r${i}" ${i ? '' : 'checked'}>${r[0]}</label>`).join('');
   const draw = () => {
     const bad = R.map((_, i) => $('r' + i).checked), n = bad.filter(Boolean).length;
@@ -943,7 +994,7 @@ Object.keys(did).forEach(id => { if ($('t-' + id)) tick(id, false); });
 /* Quiz */
 {
   const Q = [
-    ['What stops Saurabh spending one coin twice?', ['The wallet app refuses', 'Only one of the payments can get into the chain', 'Coins expire after use'], 1, 'Nodes accept whichever payment is in the chain and reject the other, because its coin is already spent.'],
+    [NM('What stops Alex spending one coin twice?'), ['The wallet app refuses', 'Only one of the payments can get into the chain', 'Coins expire after use'], 1, 'Nodes accept whichever payment is in the chain and reject the other, because its coin is already spent.'],
     ['You change one letter in a block. What happens to its fingerprint?', ['One character changes', 'Nothing until it is mined', 'It changes completely'], 2, 'Even a tiny edit gives a completely different SHA-256 result, which is how tampering shows.'],
     ['A stranger learns your public key. What can they do?', ['Check your signatures', 'Spend your coins', 'Work out your private key'], 0, 'Public keys only verify. Signing needs the private key.'],
     ['What decides how large your fee needs to be?', ['The amount you send', 'The size of the transaction in bytes and how busy the network is', 'The distance to the receiver'], 1, 'Miners sell space, so a tiny payment can cost as much as a huge one.'],
@@ -967,67 +1018,68 @@ Object.keys(did).forEach(id => { if ($('t-' + id)) tick(id, false); });
 /* The beginner story: one screen, one idea, one action. Uses sha() from crypto.js for the page codes. */
 {
 const $ = id => document.getElementById(id), code = t => sha(t).slice(0, 4);
-const LOOK = { Saurabh: ['#8fd3ff', '#2a1a12', 'M14 27C12 8 52 8 50 27 42 20 24 19 14 27Z'], Harini: ['#ffd166', '#1d1412', 'M12 44C8 6 56 6 52 44 48 40 48 28 46 24 36 24 24 22 18 25 16 30 16 40 12 44Z'], Mahesh: ['#7ddfb0', '#3a2417', 'M15 25C14 14 20 10 24 13 28 7 36 7 40 13 45 10 50 15 49 25 40 19 24 19 15 25Z'], Sushant: ['#ff8fb0', '#2b2b38', 'M14 28C12 10 40 4 50 16 52 20 51 25 50 28 46 20 30 24 14 28Z'] };
-const SKIN = { Saurabh: '#d9a273', Harini: '#b97a4f', Mahesh: '#a86b43', Sushant: '#dca779' };
+const LOOK = { [NM('Alex')]: ['#8fd3ff', '#2a1a12', 'M14 27C12 8 52 8 50 27 42 20 24 19 14 27Z'], [NM('Maya')]: ['#ffd166', '#1d1412', 'M12 44C8 6 56 6 52 44 48 40 48 28 46 24 36 24 24 22 18 25 16 30 16 40 12 44Z'], [NM('Leo')]: ['#7ddfb0', '#3a2417', 'M15 25C14 14 20 10 24 13 28 7 36 7 40 13 45 10 50 15 49 25 40 19 24 19 15 25Z'], [NM('Sam')]: ['#ff8fb0', '#2b2b38', 'M14 28C12 10 40 4 50 16 52 20 51 25 50 28 46 20 30 24 14 28Z'] };
+const SKIN = { [NM('Alex')]: '#d9a273', [NM('Maya')]: '#b97a4f', [NM('Leo')]: '#a86b43', [NM('Sam')]: '#dca779' };
+EXTRA.forEach((n, j) => { LOOK[n] = [['#c9a7ff', '#1a1412', 'M13 30C10 10 26 6 34 9 48 7 54 18 51 30 48 26 47 22 44 20 36 22 26 22 20 20 17 23 16 26 13 30Z'], ['#ffb37a', '#2a1a12', 'M14 26C14 12 24 9 32 9 40 9 50 12 50 26 44 22 38 21 32 21 26 21 20 22 14 26Z']][j]; SKIN[n] = ['#c98d5e', '#8f5a38'][j]; });
 const face = (n, sly) => `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${LOOK[n][0]}"/><path d="M10 64C10 50 54 50 54 64Z" fill="#0a2540"/><rect x="27" y="42" width="10" height="12" fill="${SKIN[n]}"/><ellipse cx="32" cy="32" rx="16" ry="17" fill="${SKIN[n]}"/><path d="${LOOK[n][2]}" fill="${LOOK[n][1]}"/><circle cx="26" cy="32" r="2" fill="#1a1a1a"/><circle cx="38" cy="32" r="2" fill="#1a1a1a"/><path d="${sly ? 'M27 41Q34 43 39 38' : 'M26 39Q32 45 38 39'}" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>${sly ? '<path d="M22 27l7 2M42 27l-7 2" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>' : ''}</svg>`;
 const page = (lines, foot = '', cls = '') => `<div class="paper ${cls}">${lines.join('')}${foot}</div>`;
 const ln = (t, cls = '') => `<p class="${cls}">${t || '&nbsp;'}</p>`;
-const L = ['Saurabh pays Harini 3', 'Mahesh pays Sushant 2', 'Harini pays Mahesh 4'], BAD = 'Mahesh pays Sushant 8';
+const L = [NM('Alex pays Maya 3'), NM('Leo pays Sam 2'), NM('Maya pays Leo 4')], BAD = NM('Leo pays Sam 8');
 const honest = code(L.join()), forged = code([L[0], BAD, L[2]].join());
-const people = (c, sly) => `<div class="folk">${['Saurabh', 'Harini', 'Mahesh', 'Sushant'].map((n, i) => `<div>${face(n, sly && n === 'Sushant')}<b>${n}</b><span>${c[i]} coins</span></div>`).join('')}</div>`;
+const people = (c, sly) => `<div class="folk" data-n="${PEOPLE.length}">${PEOPLE.map((n, i) => `<div>${face(n, sly && n === CHEAT)}<b>${n}</b><span>${c[i] ?? 10} coins</span></div>`).join('')}</div>`;
 const tag = (label, c, cls = '') => `<div class="tag ${cls}"><span>${label}</span><b>${c}</b></div>`;
 
 /* Three linked pages. stage 0 untouched, 1 page 1 edited, 2 page 2 redone, 3 page 3 redone */
-const P = (() => { const build = first => { let prev = ''; return [first, 'Sushant pays Saurabh 1', 'Saurabh pays Mahesh 2'].map(t => { const x = { t, prev, own: code(prev + t) }; prev = x.own; return x; }); }; return [build(L[1]), build(BAD)]; })();
+const P = (() => { const build = first => { let prev = ''; return [first, NM('Sam pays Alex 1'), NM('Alex pays Leo 2')].map(t => { const x = { t, prev, own: code(prev + t) }; prev = x.own; return x; }); }; return [build(L[1]), build(BAD)]; })();
 const chain = k => `<div class="linked">${[0, 1, 2].map(i => {
   const x = (k > i ? P[1] : P[0])[i], broken = k === i && i > 0;
   return `<div class="paper sm ${broken ? 'wrong' : ''}"><h3>Page ${i + 1}</h3>${ln(x.t, k && !i ? 'edit' : '')}${i ? tag(`Copied from page ${i}`, x.prev, broken ? 'no' : '') : ''}${tag('This page’s code', x.own)}</div>`;
 }).join('')}</div>`;
 
 let timer = 0, S = {}; // S is scratch state for the current screen
-const race = k => `<div class="race"><div>${face('Harini')}<b>Everyone else</b><p>${'<i></i>'.repeat(S.o ?? 3)}</p></div><div>${face('Sushant', 1)}<b>Sushant</b><p class="s">${'<i></i>'.repeat(S.s ?? 0)}</p></div></div>`;
+const race = k => `<div class="race"><div>${face(NM('Maya'))}<b>Everyone else</b><p>${'<i></i>'.repeat(S.o ?? 3)}</p></div><div>${face(NM('Sam'), 1)}<b>${NM('Sam')}</b><p class="s">${'<i></i>'.repeat(S.s ?? 0)}</p></div></div>`;
 
 const STEPS = [
-  { t: 'Four friends, one notebook', p: 'By the end of this short story you will know how Bitcoin works. You are Saurabh. You and your friends Harini, Mahesh and Sushant pay each other all the time, so instead of carrying cash you write every payment in a notebook. Everyone begins with 10 coins.',
-    acts: [{ b: 'Pay Harini 3 coins', say: 'No cash changed hands. You wrote one line, and now you have 7 coins and Harini has 13. The notebook is the money.' }],
+  { t: COUNT[0].toUpperCase() + COUNT.slice(1) + ' friends, one notebook', p: NM('By the end of this short story you will know how Bitcoin works. You are Alex. You and your friends ') + PEOPLE.slice(1, -1).join(', ') + NM(' and Sam pay each other all the time, so instead of carrying cash you write every payment in a notebook. Everyone begins with 10 coins.'),
+    acts: [{ b: NM('Pay Maya 3 coins'), say: NM('No cash changed hands. You wrote one line, and now you have 7 coins and Maya has 13. The notebook is the money.') }],
     scene: k => people(k ? [7, 13, 10, 10] : [10, 10, 10, 10]) + page([ln(k ? L[0] : '', k ? 'new' : ''), ln(), ln()]), next: 'Who looks after the notebook?' },
-  { t: 'Sushant looks after the notebook', p: 'A few payments later, Sushant takes the notebook home for the night. Have a good look at it first.',
-    acts: [{ b: 'Go to the next morning', say: 'Something is different. Tap the line that changed.', quiet: 1 }, { b: 'Show me', alt: 1, say: 'Sushant turned a 2 into an 8 and gained 6 coins. You only caught it because you had just seen the page. In a full notebook, nobody would notice. With ordinary money, a bank keeps the notebook and you have to trust it.' }],
-    scene: (k) => `<div class="who">${face('Sushant', k)}<b>${k ? 'The next morning' : 'Tonight'}</b></div>` + page(L.map((x, i) => { const t = k && i === 1 ? BAD : x; return k === 1 ? `<button class="line" data-i="${i}">${t}</button>` : ln(t, k === 2 && i === 1 ? 'edit' : ''); })),
+  { t: NM('Sam looks after the notebook'), p: NM('A few payments later, Sam takes the notebook home for the night. Have a good look at it first.'),
+    acts: [{ b: 'Go to the next morning', say: 'Something is different. Tap the line that changed.', quiet: 1 }, { b: 'Show me', alt: 1, say: NM('Sam turned a 2 into an 8 and gained 6 coins. You only caught it because you had just seen the page. In a full notebook, nobody would notice. With ordinary money, a bank keeps the notebook and you have to trust it.') }],
+    scene: (k) => `<div class="who">${face(NM('Sam'), k)}<b>${k ? 'The next morning' : 'Tonight'}</b></div>` + page(L.map((x, i) => { const t = k && i === 1 ? BAD : x; return k === 1 ? `<button class="line" data-i="${i}">${t}</button>` : ln(t, k === 2 && i === 1 ? 'edit' : ''); })),
     tap: (e, go) => { const b = e.target.closest('.line'); if (!b) return; if (b.dataset.i === '1') go(); else say('Not that one. Which amount looks different?', 1); }, next: 'Could the notebook show that it was changed?' },
   { t: 'A machine that turns writing into a code', p: 'To catch changes, you need a tool. This machine reads some writing and prints a short code for it. Change the amount and watch the code.',
-    acts: [], scene: () => { const a = S.a ?? 2; return `<div class="machine">${page([`<p>Mahesh pays Sushant <b id="mAmt">${a}</b></p>`], '', 'one')}<div class="step"><button data-d="-1" aria-label="Lower the amount" ${a < 2 ? 'disabled' : ''}>−</button><button data-d="1" aria-label="Raise the amount" ${a > 8 ? 'disabled' : ''}>+</button></div><div class="box"><span>Code machine</span><i></i><i></i><i></i></div><output class="slip">${code('Mahesh pays Sushant ' + a)}</output></div>`; },
+    acts: [], scene: () => { const a = S.a ?? 2; return `<div class="machine">${page([`<p>${NM('Leo')} pays ${NM('Sam')} <b id="mAmt">${a}</b></p>`], '', 'one')}<div class="step"><button data-d="-1" aria-label="Lower the amount" ${a < 2 ? 'disabled' : ''}>−</button><button data-d="1" aria-label="Raise the amount" ${a > 8 ? 'disabled' : ''}>+</button></div><div class="box"><span>Code machine</span><i></i><i></i><i></i></div><output class="slip">${code(NM('Leo pays Sam ') + a)}</output></div>`; },
     tap: (e, go) => { const b = e.target.closest('[data-d]'); if (!b) return; S.a = (S.a ?? 2) + +b.dataset.d; S.seen = 1; paint(); done(S.a === 2 ? 'Back to 2, and the first code is back too. The same writing always gives the same code.' : 'A tiny change gives a completely different code. Now put it back to 2 and see what happens.', S.a === 2 || S.back); if (S.a === 2) S.back = 1; const n = $('scene').querySelector(`[data-d="${b.dataset.d}"]`); (n.disabled ? $('scene').querySelector('[data-d]:not(:disabled)') : n).focus(); },
-    hint: 'Use the plus and minus buttons.', next: 'How does a code help us catch Sushant?' },
-  { t: 'Write the code on the page', p: 'When a page is full, the four of you put it through the machine and write the code at the bottom. Now let’s see Sushant try the same trick.',
-    acts: [{ b: 'Be Sushant: change the 2 to an 8', say: `Caught. The page now gives the code ${forged}, but ${honest} is written at the bottom. Anyone can check, even if they never saw the page before.` }],
-    scene: k => page([ln(L[0]), ln(k ? BAD : L[1], k ? 'edit' : ''), ln(L[2])], tag('Code written on the page', honest) + tag('Code the machine gives now', k ? forged : honest, k ? 'no' : 'yes')), next: 'What if Sushant changes the code as well?' },
-  { t: 'Sushant gets smarter', p: 'Sushant has a machine too. So this time, Sushant rubs out the old code and writes the new one.',
-    acts: [{ b: 'Be Sushant: write the new code', say: 'Now everything matches, and nobody can tell. One code on one page is not enough.', bad: 1 }],
+    hint: 'Use the plus and minus buttons.', next: NM('How does a code help us catch Sam?') },
+  { t: 'Write the code on the page', p: 'When a page is full, the ' + COUNT + NM(' of you put it through the machine and write the code at the bottom. Now let’s see Sam try the same trick.'),
+    acts: [{ b: NM('Be Sam: change the 2 to an 8'), say: `Caught. The page now gives the code ${forged}, but ${honest} is written at the bottom. Anyone can check, even if they never saw the page before.` }],
+    scene: k => page([ln(L[0]), ln(k ? BAD : L[1], k ? 'edit' : ''), ln(L[2])], tag('Code written on the page', honest) + tag('Code the machine gives now', k ? forged : honest, k ? 'no' : 'yes')), next: NM('What if Sam changes the code as well?') },
+  { t: NM('Sam gets smarter'), p: NM('Sam has a machine too. So this time, Sam rubs out the old code and writes the new one.'),
+    acts: [{ b: NM('Be Sam: write the new code'), say: 'Now everything matches, and nobody can tell. One code on one page is not enough.', bad: 1 }],
     scene: k => page([ln(L[0]), ln(BAD, 'edit'), ln(L[2])], tag('Code written on the page', k ? forged : honest, k ? 'yes' : 'no') + tag('Code the machine gives now', forged, k ? 'yes' : '')), next: 'How do we stop that?' },
   { t: 'Tie the pages together', p: 'Here is the clever bit. Every new page starts with the code of the page before it. Change an old page, and the page after it gives you away.',
-    acts: [{ b: 'Be Sushant: change page 1', say: 'Page 1 has a new code, but page 2 still holds the old one. Sushant has to fix page 2 as well.', bad: 1 }, { b: 'Be Sushant: fix page 2', say: 'Fixing page 2 changed its code too. Now page 3 is wrong.', bad: 1 }, { b: 'Be Sushant: fix page 3', say: 'To change one old line, Sushant had to redo every page after it. The pages hang together like links in a chain.' }],
-    scene: chain, next: 'Three pages is not much work. Couldn’t Sushant still do it?' },
-  { t: 'Give everyone a copy', p: 'So stop relying on Sushant’s notebook. All four of you keep your own copy, and you compare them.',
-    acts: [{ b: 'Be Sushant: cheat in one copy', say: 'Sushant’s last page now has a different code from the others.', quiet: 1 }, { b: 'Compare the notebooks', say: 'Sushant’s copy stands out straight away, so the others ignore it. Nobody has to be in charge any more.' }],
-    scene: k => `<div class="copies">${['Saurabh', 'Harini', 'Mahesh', 'Sushant'].map(n => { const s = n === 'Sushant'; return `<div class="${k > 1 ? (s ? 'no' : 'yes') : ''}">${face(n, s && k)}<div class="paper mini"><span>Last code</span><b>${s && k ? P[1][2].own : P[0][2].own}</b></div><em>${k > 1 ? (s ? 'Different' : 'Same') : n}</em></div>`; }).join('')}</div>`, next: 'If nobody is in charge, who writes the next page?' },
+    acts: [{ b: NM('Be Sam: change page 1'), say: NM('Page 1 has a new code, but page 2 still holds the old one. Sam has to fix page 2 as well.'), bad: 1 }, { b: NM('Be Sam: fix page 2'), say: 'Fixing page 2 changed its code too. Now page 3 is wrong.', bad: 1 }, { b: NM('Be Sam: fix page 3'), say: NM('To change one old line, Sam had to redo every page after it. The pages hang together like links in a chain.') }],
+    scene: chain, next: NM('Three pages is not much work. Couldn’t Sam still do it?') },
+  { t: 'Give everyone a copy', p: NM('So stop relying on Sam’s notebook. All ') + COUNT + ' of you keep your own copy, and you compare them.',
+    acts: [{ b: NM('Be Sam: cheat in one copy'), say: NM('Sam’s last page now has a different code from the others.'), quiet: 1 }, { b: 'Compare the notebooks', say: NM('Sam’s copy stands out straight away, so the others ignore it. Nobody has to be in charge any more.') }],
+    scene: k => `<div class="copies" data-n="${PEOPLE.length}">${PEOPLE.map(n => { const s = n === CHEAT; return `<div class="${k > 1 ? (s ? 'no' : 'yes') : ''}">${face(n, s && k)}<div class="paper mini"><span>Last code</span><b>${s && k ? P[1][2].own : P[0][2].own}</b></div><em>${k > 1 ? (s ? 'Different' : 'Same') : n}</em></div>`; }).join('')}</div>`, next: 'If nobody is in charge, who writes the next page?' },
   { t: 'Win a puzzle to write the next page', p: 'If everyone added pages at once, the copies would never match. So you make it a game. To add the next page, you must find a lucky number that makes its code start with 00. There is no trick to it. You just keep trying.',
     acts: [], buttons: [['Try a number', 'one'], ['Keep trying for me', 'all']],
-    scene: () => { const c = S.n ? code('next page' + S.salt + S.n) : '????'; return page([ln('Harini pays Sushant 1'), ln('Mahesh pays Saurabh 2')], tag('Lucky number', S.n || '?') + tag('Code', c, S.n ? (S.win ? 'yes' : 'no') : '')) + `<p class="count"><b>${S.n || 0}</b> ${S.n === 1 ? 'try' : 'tries'}</p>`; },
+    scene: () => { const c = S.n ? code('next page' + S.salt + S.n) : '????'; return page([ln(NM('Maya pays Sam 1')), ln(NM('Leo pays Alex 2')), ...EXTRA.map((n, j) => ln(n + ' pays ' + (EXTRA[j + 1] || NM('Maya')) + ' ' + (j + 1)))], tag('Lucky number', S.n || '?') + tag('Code', c, S.n ? (S.win ? 'yes' : 'no') : '')) + `<p class="count"><b>${S.n || 0}</b> ${S.n === 1 ? 'try' : 'tries'}</p>`; },
     press: x => { clearTimeout(timer); S.salt ??= Math.random(); const one = () => { S.n = (S.n || 0) + 1; S.win = code('next page' + S.salt + S.n).startsWith('00'); }, end = () => { paint(); if (S.win) done(`Lucky number ${S.n} works. It took ${S.n} ${S.n > 1 ? 'tries' : 'try'} to find, but your friends can check it with one. You get to add the page, and you earn a few new coins for the effort.`, 1); else say('No luck. The code has to start with 00.'); }; if (x === 'one') { one(); return end(); } const go = () => { for (let i = 0; i < 2 && !S.win; i++) one(); end(); if (!S.win) timer = setTimeout(go, 30); }; go(); },
-    next: 'How does a puzzle stop Sushant cheating?' },
-  { t: 'Now Sushant has to win a race', p: 'Sushant wants to change page 1, so Sushant must solve the puzzle again for pages 1, 2 and 3. Meanwhile the others keep adding pages. If two versions exist, everyone trusts the longer one, because more work went into it.',
-    acts: [{ b: 'Start the race', run: end => { const seq = 'oosoooosooos'.split(''); S = { o: 3, s: 0 }; const go = () => { if (!seq.length) return end(); S[seq.shift()]++; paint(); timer = setTimeout(go, 380); }; go(); }, say: 'Sushant works hard and still falls further behind. To win, Sushant would need more puzzle-solving power than everyone else put together. Cheating is possible, but it costs far too much.' }],
-    scene: race, next: 'What if Sushant just writes a payment and says it came from you?' },
-  { t: 'Only you can sign for you', p: 'One hole left. Sushant writes “Saurabh pays Sushant 5” on the next page. So you add a last rule: a payment only counts if its owner signs it, using a secret only the owner knows.',
-    acts: [{ b: 'Let Sushant try to sign for you', say: 'Refused. Sushant does not know your secret, so the signature is wrong and all your friends can see that.' }, { b: 'Sign a payment yourself', say: 'Accepted. Your friends can check the signature is yours without ever learning your secret. If you lose that secret, though, nobody can get your coins back.' }],
-    scene: k => `<div class="slips">${page([ln('Saurabh pays Sushant 5')], `<div class="sig ${k ? 'no' : ''}">${face('Sushant', 1)}<b>${k ? 'Wrong signature' : 'Not signed yet'}</b></div>`, 'one')}${page([ln('Saurabh pays Mahesh 1')], `<div class="sig ${k > 1 ? 'yes' : ''}">${face('Saurabh')}<b>${k > 1 ? 'Signed by you' : 'Not signed yet'}</b></div>`, 'one')}</div>`, next: 'What have we built?' },
-  { t: 'You just built Bitcoin', p: 'That is the heart of it. Swap four friends for thousands of computers around the world, and use these names for the parts you already know.',
+    next: NM('How does a puzzle stop Sam cheating?') },
+  { t: NM('Now Sam has to win a race'), p: NM('Sam wants to change page 1, so Sam must solve the puzzle again for pages 1, 2 and 3. Meanwhile the others keep adding pages. If two versions exist, everyone trusts the longer one, because more work went into it.'),
+    acts: [{ b: 'Start the race', run: end => { const seq = 'oosoooosooos'.split(''); S = { o: 3, s: 0 }; const go = () => { if (!seq.length) return end(); S[seq.shift()]++; paint(); timer = setTimeout(go, 380); }; go(); }, say: NM('Sam works hard and still falls further behind. To win, Sam would need more puzzle-solving power than everyone else put together. Cheating is possible, but it costs far too much.') }],
+    scene: race, next: NM('What if Sam just writes a payment and says it came from you?') },
+  { t: 'Only you can sign for you', p: NM('One hole left. Sam writes “Alex pays Sam 5” on the next page. So you add a last rule: a payment only counts if its owner signs it, using a secret only the owner knows.'),
+    acts: [{ b: NM('Let Sam try to sign for you'), say: NM('Refused. Sam does not know your secret, so the signature is wrong and all your friends can see that.') }, { b: 'Sign a payment yourself', say: 'Accepted. Your friends can check the signature is yours without ever learning your secret. If you lose that secret, though, nobody can get your coins back.' }],
+    scene: k => `<div class="slips">${page([ln(NM('Alex pays Sam 5'))], `<div class="sig ${k ? 'no' : ''}">${face(NM('Sam'), 1)}<b>${k ? 'Wrong signature' : 'Not signed yet'}</b></div>`, 'one')}${page([ln(NM('Alex pays Leo 1'))], `<div class="sig ${k > 1 ? 'yes' : ''}">${face(NM('Alex'))}<b>${k > 1 ? 'Signed by you' : 'Not signed yet'}</b></div>`, 'one')}</div>`, next: 'What have we built?' },
+  { t: 'You just built Bitcoin', p: 'That is the heart of it. Swap ' + COUNT + ' friends for thousands of computers around the world, and use these names for the parts you already know.',
     end: 1, acts: [], scene: () => `<dl class="names">${[['The notebook', 'Blockchain'], ['A page', 'Block'], ['A page’s code', 'Hash'], ['Everyone with a copy', 'Nodes'], ['The lucky-number puzzle', 'Mining'], ['Your secret', 'Private key'], ['The coins', 'Bitcoin']].map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>` }
 ];
 
 let i = 0, k = 0;
-try { i = Math.min(STEPS.length - 1, Math.max(0, +localStorage.getItem('btc-story') || 0)); } catch {}
+try { i = Math.min(STEPS.length - 1, Math.max(0, +localStorage.getItem('btc-story' + SAVE) || 0)); } catch {}
 const say = (t, bad) => { $('stSay').textContent = t; $('stSay').className = 'say' + (bad ? ' bad' : ''); $('stSay').hidden = !t; };
 const paint = () => { $('scene').innerHTML = STEPS[i].scene(k); };
 const next = ready => { const b = $('stNext'), s = STEPS[i]; b.hidden = !!s.end; b.textContent = ready ? s.next : 'Skip this step'; b.className = ready ? 'nextq' : 'skip'; };
@@ -1045,13 +1097,35 @@ const load = (n, move = true) => {
   clearTimeout(timer); i = n; k = 0; S = {}; const s = STEPS[i];
   $('stT').textContent = s.t; $('stP').textContent = s.p; $('stN').textContent = `${i + 1} of ${STEPS.length}`; $('stBar').style.width = (i + 1) / STEPS.length * 100 + '%';
   $('stBack').disabled = !i; say(''); paint(); acts(); next(false);
-  try { localStorage.setItem('btc-story', i); } catch {}
+  try { localStorage.setItem('btc-story' + SAVE, i); } catch {}
   if (move) { scrollTo(0, 0); $('stT').focus({ preventScroll: true }); }
 };
 $('stAct').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'stAgain') load(0); else if (b.dataset.x) STEPS[i].press(b.dataset.x); else advance(); };
 $('scene').onclick = e => STEPS[i].tap?.(e, () => { if (STEPS[i].acts[k]) advance(); });
 $('stNext').onclick = () => load(i + 1); $('stBack').onclick = () => load(i - 1);
-const route = () => { const h = location.hash.slice(1), el = h && h !== 'story' && document.getElementById(h); document.body.classList.toggle('guide', !!el); if (el) el.scrollIntoView({ behavior: 'instant' }); else scrollTo(0, 0); };
+const route = () => {
+  const now = readLink(); if (now.raw !== LINK.raw) return location.reload();
+  const make = now.view === 'make', el = !make && now.view && now.view !== 'story' && document.getElementById(now.view);
+  document.body.classList.toggle('make', make);
+  document.body.classList.toggle('guide', !!el); if (el) el.scrollIntoView({ behavior: 'instant' }); else scrollTo(0, 0);
+};
+{ // link maker, opened with #make
+  const base = location.href.split('#')[0], ids = [0, 1, 2, 3, 4, 5].map(i => 'mk' + i);
+  const draw = () => {
+    const v = ids.map(i => clean($(i).value)), used = v.filter(Boolean), same = new Set(used.map(n => n.toLowerCase())).size < used.length;
+    const ok = v[0] && v[1] && v[2] && v[5] && !same, url = ok ? base + '#' + used.map(encodeURIComponent).join('-') : '';
+    $('mkLink').value = url; $('mkCopy').disabled = !ok; $('mkOpen').hidden = !ok; if (ok) $('mkOpen').href = url;
+    $('mkSayL').className = 'say'; $('mkSayL').textContent = same ? 'Two names are the same. Change one so readers can tell them apart.' : ok ? 'Your link is ready for ' + used.length + ' people.' : 'Fill in at least four names: the reader, two friends and the one who cheats.';
+  };
+  ids.forEach(i => { $(i).oninput = draw; });
+  $('mkForm').onsubmit = async e => { e.preventDefault(); if (!$('mkLink').value) return; $('mkLink').select(); try { await navigator.clipboard.writeText($('mkLink').value); $('mkSayL').textContent = 'Copied. Paste it into a message.'; } catch { $('mkSayL').textContent = 'The link is selected. Copy it from the box.'; } };
+  draw();
+}
+document.addEventListener('click', e => { // keep the names in the address while moving around
+  const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault();
+  const h = '#' + (LINK.raw ? encodeURI(LINK.raw) + '/' : '') + a.getAttribute('href').slice(1);
+  if (location.hash === h) route(); else location.hash = h;
+});
 addEventListener('hashchange', route); load(i, false); route();
 }
 </script>
